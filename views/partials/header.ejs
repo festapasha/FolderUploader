@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %> - File Vault 🎀</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">🎀 File Vault</div>
+    <% if (currentUser) { %>
+      <a class="logout-link" href="/logout">Logout</a>
+    <% } %>
+  </header>

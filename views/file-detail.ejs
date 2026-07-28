@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<div class="auth-card">
+  <h1>📄 <%= file.name %></h1>
+  <p><strong>Type:</strong> <%= file.mimeType %></p>
+  <p><strong>Size:</strong> <%= (file.size / 1024).toFixed(1) %> KB</p>
+  <p><strong>Uploaded:</strong> <%= file.createdAt.toLocaleString() %></p>
+
+  <div class="modal-actions">
+    <a class="pill-btn" href="/files/<%= file.id %>/download">⬇ Download</a>
+    <form action="/files/<%= file.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this file?')">
+      <button type="submit" class="pill-btn danger">🗑️ Delete</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>

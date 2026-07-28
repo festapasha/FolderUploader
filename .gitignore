@@ -1,0 +1,13 @@
+node_modules/
+.env
+
+# Prisma
+prisma/migrations/dev.db
+*.db
+
+# Logs
+npm-debug.log*
+
+# OS/editor junk
+.DS_Store
+Thumbs.db

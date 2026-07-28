@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<div class="app-layout" style="grid-template-columns: 1fr;">
+  <main class="content">
+    <h1>📁 <%= folder.name %> <span class="hint">(shared folder)</span></h1>
+    <table class="file-table">
+      <thead><tr><th>Name</th><th>Size</th><th>Created</th></tr></thead>
+      <tbody>
+        <% subfolders.forEach(f => { %>
+          <tr><td>📁 <%= f.name %></td><td>--</td><td><%= f.createdAt.toLocaleDateString() %></td></tr>
+        <% }) %>
+        <% files.forEach(file => { %>
+          <tr>
+            <td><a href="<%= file.url %>" target="_blank">📄 <%= file.name %></a></td>
+            <td><%= (file.size / 1024).toFixed(1) %> KB</td>
+            <td><%= file.createdAt.toLocaleDateString() %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+</div>
+<%- include('partials/footer') %>

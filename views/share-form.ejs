@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<div class="auth-card">
+  <h1>Share Folder 🔗💕</h1>
+  <form action="/folders/<%= folderId %>/share" method="POST">
+    <label>Link expires in (days)</label>
+    <input type="number" name="durationDays" min="1" value="7" required>
+    <button type="submit">Generate Link</button>
+  </form>
+
+  <% if (link) { %>
+    <p class="hint">Here's your shareable link:</p>
+    <input type="text" readonly value="<%= link %>" onclick="this.select()">
+  <% } %>
+</div>
+<%- include('partials/footer') %>

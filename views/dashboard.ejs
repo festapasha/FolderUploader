@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+<div class="app-layout">
+  <aside class="sidebar">
+    <button class="sidebar-btn" onclick="document.getElementById('newFolderModal').style.display='flex'">📁+ New Folder</button>
+    <button class="sidebar-btn" onclick="document.getElementById('newFileModal').style.display='flex'">📄+ New File</button>
+
+    <div class="tree">
+      <a href="/" class="tree-root <%= !currentFolder ? 'active' : '' %>">🏠 My Files</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="breadcrumb">
+      <a href="/">My Files</a>
+      <% breadcrumb.forEach(b => { %> / <a href="/folders/<%= b.id %>"><%= b.name %></a><% }) %>
+    </div>
+
+    <% if (currentFolder) { %>
+      <div class="folder-actions">
+        <a class="pill-btn" href="/folders/<%= currentFolder.id %>/share">🔗 Share this folder</a>
+        <form action="/folders/<%= currentFolder.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this folder and everything in it?')">
+          <button type="submit" class="pill-btn danger">🗑️ Delete Folder</button>
+        </form>
+      </div>
+    <% } %>
+
+    <table class="file-table">
+      <thead>
+        <tr><th>Name</th><th>Size</th><th>Created</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% folders.forEach(f => { %>
+          <tr>
+            <td><a href="/folders/<%= f.id %>">📁 <%= f.name %></a></td>
+            <td>--</td>
+            <td><%= f.createdAt.toLocaleDateString() %></td>
+            <td></td>
+          </tr>
+        <% }) %>
+        <% files.forEach(file => { %>
+          <tr>
+            <td><a href="/files/<%= file.id %>">📄 <%= file.name %></a></td>
+            <td><%= (file.size / 1024).toFixed(1) %> KB</td>
+            <td><%= file.createdAt.toLocaleDateString() %></td>
+            <td></td>
+          </tr>
+        <% }) %>
+        <% if (folders.length === 0 && files.length === 0) { %>
+          <tr><td colspan="4" class="empty-row">This folder is empty. Add a folder or upload a file! 🎀</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </main>
+</div>
+
+<!-- New Folder Modal -->
+<div class="modal" id="newFolderModal">
+  <div class="modal-box">
+    <h3>New Folder 📁</h3>
+    <form action="/folders" method="POST">
+      <input type="hidden" name="parentId" value="<%= currentFolder ? currentFolder.id : '' %>">
+      <input type="text" name="name" placeholder="Folder name" required>
+      <div class="modal-actions">
+        <button type="submit">Create</button>
+        <button type="button" onclick="document.getElementById('newFolderModal').style.display='none'">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- New File Modal -->
+<div class="modal" id="newFileModal">
+  <div class="modal-box">
+    <h3>Upload File 📄</h3>
+    <form action="/files/upload" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="folderId" value="<%= currentFolder ? currentFolder.id : '' %>">
+      <input type="file" name="file" required>
+      <p class="hint">Max 10MB. Images, PDFs, Word docs, .txt, and .zip allowed.</p>
+      <div class="modal-actions">
+        <button type="submit">Upload</button>
+        <button type="button" onclick="document.getElementById('newFileModal').style.display='none'">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
